@@ -1,0 +1,63 @@
+### Health Check
+GET http://localhost:4000/health
+
+### Login con usuario admin
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Obtener perfil (reemplazar TOKEN con el token del login)
+GET http://localhost:4000/api/auth/me
+Authorization: Bearer TOKEN
+
+### Registrar nuevo usuario
+POST http://localhost:4000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@ejemplo.com",
+  "password": "Test123456",
+  "nombres": "Usuario",
+  "apellidos": "De Prueba",
+  "dni": "12345678",
+  "cargo": "Tester"
+}
+
+### Refresh Token (reemplazar REFRESH_TOKEN)
+POST http://localhost:4000/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "REFRESH_TOKEN"
+}
+
+### Forgot Password
+POST http://localhost:4000/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "admin@colegio.edu.pe"
+}
+
+### Cambiar Password (reemplazar TOKEN)
+PUT http://localhost:4000/api/auth/change-password
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "currentPassword": "admin123",
+  "newPassword": "NewPass123"
+}
+
+### Logout (reemplazar REFRESH_TOKEN)
+POST http://localhost:4000/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "REFRESH_TOKEN"
+}
